@@ -1,0 +1,14 @@
+# Pin exact versions with `pip freeze > requirements.lock` after your first successful run.
+torch>=2.3
+transformers>=4.44
+peft>=0.12
+bitsandbytes>=0.43
+accelerate>=0.33
+datasets>=2.20
+pydantic>=2.6
+pyyaml
+jsonschema
+scikit-learn
+sentence-transformers
+faiss-cpu
+matplotlib

@@ -1,0 +1,23 @@
+# QLoRA config for RTX 3050 6GB. If you hit CUDA OOM: switch model to Qwen/Qwen2.5-1.5B-Instruct,
+# or set max_len: 768 and grad_accum: 16 with batch_size: 1.
+model: Qwen/Qwen2.5-3B-Instruct
+train_file: data/processed/sft_train.jsonl
+val_file: data/processed/sft_val.jsonl
+output_dir: outputs/qwen3b-extractor-lora
+seed: 42
+max_len: 1024
+epochs: 2
+batch_size: 1
+grad_accum: 16
+lr: 2.0e-4
+warmup_ratio: 0.03
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+quant:
+  load_in_4bit: true
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: bfloat16
