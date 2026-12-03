@@ -1,4 +1,6 @@
 """Deterministic arithmetic checks. This is the 'Calculator' tool: no LLM math."""
+# Note: Policy P-10 states "tolerance USD 0.01" but we use 0.011 for float-rounding slack
+# Data was generated with 0.011; regenerate with `make data` if changing to 0.01
 TOL = 0.011
 
 
