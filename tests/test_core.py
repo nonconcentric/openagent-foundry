@@ -46,12 +46,33 @@ class CoreTests(unittest.TestCase):
     def test_missing_invoice_no_flags(self):
         self.assertEqual(review(mod(invoice_no=None))["verdict"], "flag")
 
+    def test_lodging_cap_flags(self):
+        d = mod(category="lodging", subtotal=800.0, tax_rate=0, tax=0.0, total=800.0, nights=3)
+        d["line_items"] = [{"description": "Room", "qty": 3, "unit_price": 300.0, "amount": 900.0}]
+        d["subtotal"] = 900.0; d["tax"] = 0.0; d["total"] = 900.0
+        self.assertEqual(review(d)["verdict"], "flag")
+        self.assertIn("P-03", [v["clause"] for v in review(d)["violations"]])
+
+    def test_airfare_class_flags(self):
+        d = mod(category="airfare", subtotal=1000.0, tax_rate=0, tax=0.0, total=1000.0)
+        d["line_items"] = [{"description": "Business class ticket", "qty": 1, "unit_price": 1000.0, "amount": 1000.0}]
+        self.assertEqual(review(d)["verdict"], "flag")
+        self.assertIn("P-04", [v["clause"] for v in review(d)["violations"]])
+
+    def test_gifts_over_100_rejects(self):
+        d = mod(category="gifts", subtotal=150.0, tax_rate=0, tax=0.0, total=150.0)
+        d["line_items"] = [{"description": "Gift hamper", "qty": 1, "unit_price": 150.0, "amount": 150.0}]
+        self.assertEqual(review(d)["verdict"], "reject")
+        self.assertIn("P-09", [v["clause"] for v in review(d)["violations"]])
+
 
 class DataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.rows = {s: [json.loads(l) for l in open(Path("data/processed") / f"{s}.jsonl")]
-                    for s in ("train", "val", "test_id", "test_ood")}
+        cls.rows = {}
+        for s in ("train", "val", "test_id", "test_ood"):
+            with open(Path("data/processed") / f"{s}.jsonl") as f:
+                cls.rows[s] = [json.loads(l) for l in f]
 
     def test_labels_consistent_with_engine(self):
         for rows in self.rows.values():

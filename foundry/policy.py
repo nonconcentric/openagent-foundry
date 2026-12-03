@@ -17,7 +17,7 @@ CLAUSES = {
     "P-10": ("Arithmetic integrity", "Line amounts, subtotal, tax and total must be arithmetically correct (tolerance USD 0.01). Invoices with arithmetic errors must be rejected and returned to the vendor.", "reject"),
 }
 CATEGORY_LIMITS = {"meals": 150, "airfare": 1200, "office_supplies": 300, "ground_transport": 200}
-ALCOHOL = ("wine", "beer", "whiskey", "whisky", "vodka", "cocktail", "champagne")
+ALCOHOL = ("wine", "beer", "whiskey", "whisky", "vodka", "cocktail", "cocktails", "champagne")
 LEVEL_RANK = {"Manager": 1, "Director": 2, "VP": 3}
 
 
